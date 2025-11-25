@@ -1,0 +1,40 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# IDE settings
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Reports and logs
+reports/*.html
+reports/screenshots/
+logs/
+*.log
+
+# Selenium / drivers (if any are stored)
+drivers/
+chromedriver*
+geckodriver*
+
+# Behave / pytest cache
+.pytest_cache/
+.behave/
+
+# Temporary files
+*.tmp
+*.swp
+*.swo

@@ -1,61 +1,71 @@
-```markdown
-# 🛍️ Selenium Shopping - BDD Automation Project
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Selenium](https://img.shields.io/badge/Selenium-WebDriver-brightgreen)
+![Behave](https://img.shields.io/badge/Framework-Behave-orange)
+![Status](https://img.shields.io/badge/Build-Local_Execution-success)
 
-This project automates end-to-end test cases for [AutomationExercise](https://automationexercise.com/) using **Selenium**, **Behave (BDD Framework)**, and **Python**.  
-It follows the **Page Object Model (POM)** design for better maintainability and readability.
+# 🛍️ Selenium Shopping – BDD Automation Framework (Behave + Selenium + Python)
+
+This is an industry-level, scalable UI automation framework built for  
+**AutomationExercise.com** using **Python, Selenium WebDriver, Behave (BDD), and Page Object Model (POM)**.
+
+The framework is clean, modular, config-driven, CI/CD-friendly and suitable for **real-time projects + interview showcase**.
 
 ---
 
 ## 🧩 Tech Stack
-- **Language:** Python  
-- **Automation Tool:** Selenium WebDriver  
+
+- **Language:** Python 3.10+  
+- **Automation:** Selenium WebDriver  
 - **Framework:** Behave (BDD)  
 - **Design Pattern:** Page Object Model (POM)  
-- **Reporting:** HTML Report (behave-html-formatter)  
+- **Reporting:** HTML (behave-html-formatter)  
 - **Version Control:** Git & GitHub  
 - **IDE:** VS Code / PyCharm  
 
 ---
 
 ## 📂 Project Folder Structure
-```
 
 Selenium_shopping/
 │
+├── config/
+│ └── config.json
+│
 ├── features/
-│   ├── login_valid.feature
-│   ├── login_invalid.feature
-│   └── environment.py
+│ ├── login_valid.feature
+│ ├── login_invalid.feature
+│ ├── register_user.feature
+│ ├── environment.py
+│ └── steps/
+│ ├── common_steps.py
+│ ├── login_valid_steps.py
+│ ├── login_invalid_steps.py
+│ └── register_steps.py
 │
 ├── pages/
-│   ├── Home_page.py
-│   ├── Login_page.py
-│   ├── Signup_page.py
-│
-├── steps/
-│   ├── common_steps.py
-│   ├── login_valid_steps.py
-│   ├── login_invalid_steps.py
+│ ├── Home_page.py
+│ ├── Loginpage.py
+│ └── SignupPage.py
 │
 ├── utilities/
-│   ├── driver_setup.py
-│   ├── common_utils.py
-│
-├── config/
-│   └── config.json
+│ ├── driver_setup.py
+│ └── common_utils.py
 │
 ├── reports/
-│   ├── report.html
-│   └── screenshots/
+│ ├── report.html
+│ └── screenshots/
 │
+├── requirements.txt
+├── .gitignore
 └── README.md
 
-````
 
 ---
 
 ## ⚙️ Configuration File
-`config/config.json`
+
+**`config/config.json`**
+
 ```json
 {
   "base_url": "https://automationexercise.com/",
@@ -65,100 +75,157 @@ Selenium_shopping/
     "password": "Test@123"
   }
 }
-````
 
----
+```
+The framework is completely config-driven — no hard-coded URLs or credentials.
 
-## 🚀 How to Run Tests
+🏗️ Framework Architecture (Real-Time Design)
+1️⃣ BDD Layer (features + steps)
 
-### Step 1: Install dependencies
+Defines WHAT to test
 
-```bash
+Step files contain user actions
+
+No Selenium code inside steps
+
+Steps call Page Object methods only
+
+2️⃣ POM Layer (pages/)
+
+Each page has its own class
+
+Contains locators and Selenium actions
+
+Improves maintainability and reuse
+
+3️⃣ Utilities Layer
+
+driver_setup.py → initializes WebDriver
+
+common_utils.py → takes screenshots for failed steps
+
+Extendable for logging, waits, wrappers
+
+4️⃣ Config Layer
+
+Holds base URL and user data
+
+Loaded once via environment.py into Behave context
+
+5️⃣ Reporting Layer
+
+HTML reports stored under reports/
+
+Screenshots stored under reports/screenshots/
+
+🚀 How to Run Tests
+1️⃣ Install dependencies
 pip install -r requirements.txt
-```
 
-*(Create `requirements.txt` with below libraries)*
 
-```
+requirements.txt contains:
+
 behave
 selenium
 behave-html-formatter
-```
 
----
-
-### Step 2: Run test normally
-
-```bash
+2️⃣ Run all tests
 behave
-```
 
-### Step 3: Run test with HTML Report
-
-```bash
+3️⃣ Run tests with HTML Report
 behave -f behave_html_formatter:HTMLFormatter -o reports/report.html
-```
 
-Then open:
 
-```
+Open:
+
 reports/report.html
-```
 
----
+4️⃣ Run test by tags (optional)
+behave --tags=@smoke
+behave --tags=@regression
 
-## 🧠 Scenarios Covered
+📸 Screenshots (Failure Handling)
 
-### ✅ **Login with Valid Credentials**
+Failed steps automatically trigger screenshots stored in:
 
-* Navigate to home page
-* Click **Signup/Login**
-* Enter valid credentials
-* Verify successful login as user
-
-### ❌ **Login with Invalid Credentials**
-
-* Navigate to home page
-* Click **Signup/Login**
-* Enter invalid credentials
-* Verify error message “Your email or password is incorrect!”
-
----
-
-## 🧰 Utilities
-
-* **driver_setup.py:** Initializes and manages WebDriver
-* **common_utils.py:** Handles screenshots on failure
-* **environment.py:** Controls browser setup and teardown before/after scenarios
-
----
-
-## 📸 Screenshots
-
-All failed step screenshots will be saved in:
-
-```
 reports/screenshots/
-```
 
----
 
-## 👨‍💻 Author
+Generated using:
 
-**Chinna**
+<step_name>_<timestamp>.png
+
+
+Hook implemented in after_step() inside environment.py.
+
+🧰 Utilities
+🔹 driver_setup.py
+
+Creates and configures Chrome WebDriver
+
+Maximizes window
+
+Applies implicit wait
+
+Driver is created once using before_all
+
+🔹 common_utils.py
+
+Takes screenshots on step failure
+
+Stores them under reports/screenshots/
+
+Uses absolute path to avoid OS/path issues
+
+🧪 Scenarios Covered
+✔️ Valid Login
+
+Navigate to home page
+
+Click Signup/Login
+
+Enter valid credentials
+
+Verify Logged in as chinna
+
+❌ Invalid Login
+
+Enter invalid email/password
+
+Validate error:
+"Your email or password is incorrect!"
+
+📝 Registration
+
+Base structure added, can be expanded
+
+🎤 Interview Explanation
+
+Use this in interviews:
+
+“I built a BDD + Selenium + POM framework that is fully config-driven.
+Driver setup, page objects, utilities, and test logic are separated for maintainability.
+Screenshots on failure, reusable page methods, explicit waits, HTML reports,
+and real folder structure make it production-ready.”
+
+🌟 Future Enhancements
+
+Allure Reporting
+
+Parallel Execution
+
+Jenkins CI/CD Integration
+
+Advanced Logging
+
+Full Registration, Cart, Checkout modules
+
+Page-level wrapper functions
+
+👨‍💻 Author
+Jagadeesh Puppala
 Python | Selenium | BDD | Playwright | API | Manual Testing
-🔗 [GitHub Profile](https://github.com/yourusername)
-📧 [your.email@example.com](mailto:your.email@example.com)
 
----
+GitHub: https://github.com/jagadeeshpuppala5/
 
-## 🌟 Future Enhancements
-
-* Integrate Allure Report
-* Parallel Execution setup
-* Jenkins CI/CD pipeline integration
-* Add more modules like Registration, Cart, Checkout
-
----
-
-```
+Email: jagadeesh.puppala5@gmail.com

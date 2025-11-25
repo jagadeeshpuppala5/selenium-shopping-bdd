@@ -1,25 +1,20 @@
+import json
+import os
+
 from utilities.driver_setup import get_driver
 from utilities.common_utils import take_screenshot
 
 
 def before_all(context):
-    print("🎯 Browser started once only")
+    print("🎯 Starting browser once for all features")
+
+    # Get project root (parent folder of 'features')
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    # Load config.json once
+    config_path = os.path.join(project_root, "config", "config.json")
+    with open(config_path) as f:
+        context.config_data = json.load(f)
+
+    # Init driver
     context.driver = get_driver()
-
-
-def after_all(context):
-    print("✅ Closing browser after all features complete")
-    context.driver.quit()
-
-
-def before_scenario(context, scenario):
-    print(f"🚀 Starting scenario: {scenario.name}")
-
-
-def after_scenario(context, scenario):
-    print(f"✅ Completed scenario: {scenario.name}")
-
-
-def after_step(context, step):
-    if step.status == "failed":
-        take_screenshot(context.driver, step.name)

@@ -1,12 +1,13 @@
-import json
 from selenium import webdriver
 
 
 def get_driver():
-    with open("config/config.json") as f:
-        config = json.load(f)
+    """
+    Creates and returns a Chrome WebDriver instance.
+    """
+    options = webdriver.ChromeOptions()
+    options.add_argument("--start-maximized")
 
-    driver = webdriver.Chrome()
-    driver.maximize_window()
-    driver.get(config["base_url"])
+    driver = webdriver.Chrome(options=options)
+    driver.implicitly_wait(5)
     return driver
