@@ -1,4 +1,4 @@
-from behave import *
+from behave import when, then
 from pages.Loginpage import LoginPage
 
 
@@ -9,7 +9,9 @@ def step_impl(context, email, password):
 
 
 @then('"{expected_text}" should be visible')
-def step_impl(context, expected_text):
+def step_verify_login_success(context, expected_text):
     login = LoginPage(context.driver)
     actual_text = login.get_login_message()
-    assert expected_text in actual_text
+    assert expected_text in actual_text, (
+        f"Expected '{expected_text}' in '{actual_text}'"
+    )
